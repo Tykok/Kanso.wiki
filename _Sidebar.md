@@ -1,13 +1,15 @@
 ### [Kanso](https://github.com/Tykok/Kanso/wiki)
 
+<sup>↗ is a page kept in the repository, next to what it describes</sup>
+
 **Operating it**
 
-- [Self-hosting Kanso](https://github.com/Tykok/Kanso/wiki/Self-hosting-Kanso)
+- [Self-hosting Kanso ↗](https://github.com/Tykok/Kanso/blob/main/docs/self-hosting.md)
 
 **How it works**
 
-- [Architecture](https://github.com/Tykok/Kanso/wiki/Architecture-and-the-limits-of-the-Notion-mirror)
-- [Architecture — en français](https://github.com/Tykok/Kanso/wiki/Architecture-et-limites-du-miroir-Notion)
+- [Architecture ↗](https://github.com/Tykok/Kanso/blob/main/docs/architecture.md)
+- [Architecture — en français ↗](https://github.com/Tykok/Kanso/blob/main/docs/architecture.fr.md)
 - [Follow-ups — known gaps](https://github.com/Tykok/Kanso/wiki/Follow-ups)
 
 **Specs**
