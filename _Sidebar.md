@@ -33,6 +33,7 @@
 - [One column, one selection, one keyboard](https://github.com/Tykok/Kanso/wiki/Spec---One-column,-one-selection,-one-keyboard)
 - [A team's own words for its work](https://github.com/Tykok/Kanso/wiki/Spec---A-team's-own-words-for-its-work)
 - [One image, one domain, your own Postgres](https://github.com/Tykok/Kanso/wiki/Spec---One-image,-one-domain,-your-own-Postgres)
+- [The form a ticket arrives in](https://github.com/Tykok/Kanso/wiki/Spec---The-form-a-ticket-arrives-in)
 
 **Plans**
 
