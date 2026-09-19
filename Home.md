@@ -33,7 +33,7 @@ kept, and both are here.
 - **18 specs** — read these to understand what Kanso does and why it does it
   that way. They read as arguments, not checklists, and several are the clearest
   explanation of a feature that exists.
-- **14 plans** — the execution record. Long, and useful mainly when you are
+- **15 plans** — the execution record. Long, and useful mainly when you are
   about to change the thing they built.
 
 The sidebar lists both, oldest first. Specs are named `Spec - …` and plans `Plan - …`.

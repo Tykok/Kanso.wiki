@@ -284,9 +284,45 @@ without a line of MCP-aware code — which is the property `TicketAccess` was bu
 
 ---
 
+## The form does not yet have the fields to fill
+
+Stated before the rest of this section, because everything below assumes it and it was not
+true when the first draft of this spec was written.
+
+**The composer has no description field.** Its state is `title`, `teamId`, `projectId`,
+`priority`, `assigneeId`, `estimate` and nothing else, and `api.createTicket`'s body type
+does not carry a `description` key — though `TicketService.create` has accepted one since
+`V1`. There is no label control either, and no custom field control; both are done
+afterwards, on the ticket's own page.
+
+This matters because the description skeleton is the *point*. A template offering
+`## What happens` / `## What should happen` and having nowhere to put it is a template that
+pre-fills a priority, which nobody needed a catalogue for.
+
+So the composer grows, and it grows in the one shape that does not spend what it already
+has. Its own header defends that: *"One title field, Enter creates — the speed that made
+this worth building."* A permanently taller composer would charge every quick capture for a
+feature used by some of them.
+
+**Folded is exactly today's composer.** One title field, the five chips, `Enter` creates.
+The only addition is a template picker in the footer, beside the button.
+
+**Choosing a template unfolds it.** A description textarea appears, along with a label row
+and controls for whatever custom fields the template names. `Escape` on the picker — or
+clearing the template — folds it back and restores the ordinary seeded state.
+
+The unfolded controls are the ones the ticket page already draws, reused rather than
+rewritten: `ticket-labels.tsx` and `ticket-fields.tsx` exist, and a second implementation
+of a `select` field's control is exactly the kind of duplication this codebase has spent
+two increments removing. They currently patch a ticket that exists; the composer needs them
+to edit local state instead, which is a prop, not a fork.
+
+`description` also joins `api.createTicket`'s body type, where it should always have been.
+A folded composer sends it absent, exactly as today.
+
 ## Applying a template is pre-filling a form
 
-The composer gains a picker at the top. Choosing a template calls `/resolved` for the team
+Choosing a template calls `/resolved` for the team
 currently selected, fills the form, and **stops**. Nothing is written. The person sees the
 title, the description, the priority, the labels and the field values, changes whatever
 they like, and presses the same button they pressed before.
@@ -320,10 +356,11 @@ template's contribution and returns the form to its ordinary seeded state.
 
 ## The screens
 
-**The composer.** A picker above the title, showing *Kanso* templates and *this team's* in
-two labelled groups, with a category filter beside it. A template's `summary` is the line
-under its name. When a template resolves incompletely, an inline note under the form names
-what did not resolve — never a modal, and never a refusal.
+**The composer.** A picker in the footer beside the create button, showing *Kanso*
+templates and *this team's* in two labelled groups, with a category filter beside it. A
+template's `summary` is the line under its name. Choosing one unfolds the form as described
+above. When a template resolves incompletely, an inline note under the form names what did
+not resolve — never a modal, and never a refusal.
 
 Shadowing is shown, not resolved: a team's `Bug` and Kanso's `Bug` both appear, under their
 own headings. Hiding one would mean deciding which, and a team that wrote its own `Bug`
@@ -397,7 +434,9 @@ whose value does not fit its type, and a `teamId` of `null` putting everything i
 
 **Vitest.** The composer's bookkeeping, which is where the real complexity is: a
 hand-edited field survives a team change, a template-placed field is recomputed, re-picking
-replaces the first template's contribution, `Escape` restores the ordinary seed.
+replaces the first template's contribution, `Escape` restores the ordinary seed. Plus the
+fold itself — that a composer with no template chosen sends exactly the body it sends
+today, `description` absent rather than empty, so the quick path is provably unchanged.
 
 **Playwright**, `31-ticket-templates.spec.ts`: pick a template, assert the form is filled,
 edit one field, create, and assert the ticket carries the template's label. Then a team

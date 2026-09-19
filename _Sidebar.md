@@ -53,6 +53,7 @@
 - [The Door — OAuth 2.1 for MCP](https://github.com/Tykok/Kanso/wiki/Plan---The-Door,-OAuth-2.1-for-the-MCP-endpoint)
 - [Team statuses](https://github.com/Tykok/Kanso/wiki/Plan---Team-statuses)
 - [A team defines its own statuses](https://github.com/Tykok/Kanso/wiki/Plan---A-team-defines-its-own-statuses,-KAN-90)
+- [The form a ticket arrives in](https://github.com/Tykok/Kanso/wiki/Plan---The-form-a-ticket-arrives-in)
 
 ---
 
