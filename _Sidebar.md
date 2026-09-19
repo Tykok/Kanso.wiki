@@ -34,6 +34,7 @@
 - [A team's own words for its work](https://github.com/Tykok/Kanso/wiki/Spec---A-team's-own-words-for-its-work)
 - [One image, one domain, your own Postgres](https://github.com/Tykok/Kanso/wiki/Spec---One-image,-one-domain,-your-own-Postgres)
 - [The form a ticket arrives in](https://github.com/Tykok/Kanso/wiki/Spec---The-form-a-ticket-arrives-in)
+- [Every ticket on the left](https://github.com/Tykok/Kanso/wiki/Spec---Every-ticket-on-the-left,-and-the-day-you-are-on)
 
 **Plans**
 

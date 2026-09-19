@@ -30,7 +30,7 @@ arguing what the thing should do and why, decided before any code. Then a **plan
 step-by-step implementation that spec was turned into — files, tests, commits. Both are
 kept, and both are here.
 
-- **18 specs** — read these to understand what Kanso does and why it does it
+- **19 specs** — read these to understand what Kanso does and why it does it
   that way. They read as arguments, not checklists, and several are the clearest
   explanation of a feature that exists.
 - **15 plans** — the execution record. Long, and useful mainly when you are
