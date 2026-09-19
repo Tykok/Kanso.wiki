@@ -178,9 +178,25 @@ chantier A is about to put an agent in front of these shapes.
 
 - **The list row and the ticket page**: a small `Overdue` pill beside the due date. Not a
   colour on the date alone, which a colour-blind reader and a monochrome print both lose.
-- **The timeline row and its bar**: the bar takes the late treatment; the row's name gets no
-  second marker, because the bar is *on the same line* and two markers for one fact is how a
-  screen teaches people to stop reading either.
+- **The timeline row**: an `Overdue` pill on the row's name, and **nothing on the bar**.
+
+  This section said the opposite when it was written — that the bar took the late treatment
+  and the name got no second marker, on the argument that two markers for one fact is how a
+  screen teaches people to stop reading either. That argument is still right and it was
+  applied to the wrong pair.
+
+  What it missed is that the bar already had a state to say, and only one slot to say it in.
+  `late` outranks `critical` there, and the moment `late` stopped meaning "slack is
+  negative" and started meaning "the deadline has gone by", it went from rare to ordinary:
+  on an instance with any history nearly every bar reads late, and criticality — the thing
+  the chart exists to show — is invisible behind it. The e2e suite demonstrated it by
+  breaking, with a scenario that had quietly stopped measuring criticality and started
+  measuring the calendar.
+
+  So the two facts get two places. The **bar** says what the schedule is doing: slipping,
+  critical, or neither. The **name** says whether a deadline has passed. Neither hides the
+  other, and no bar state is announced as `overdue` any more — which was the original defect
+  and is now guarded by a test that walks every state.
 - **The filter**: a `late` key in `TicketFilterVocabulary.SERVED`, spelled like
   `unassigned` and `unestimated` beside it rather than as an `is:` prefix — that vocabulary
   has no prefixes and inventing one for a single key would be a second grammar. A saved
