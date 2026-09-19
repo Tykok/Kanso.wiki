@@ -1171,3 +1171,37 @@ what it can prove: a chevron, and the children it actually holds.
 match in this bucket" and always has — it is uncapped against a 200-row page, so it has
 never equalled the rows drawn beneath it. `folding.test.ts` asserts a fold does not
 recompute it, because recomputing is KAN-59's disagreement arriving from the other side.
+
+## Ticket templates (`V43`)
+
+**The composer's labels are removable but not addable, and its custom field values are
+shown rather than edited.** The spec's *Applying* section says everything a template places
+is editable before the button is pressed, and this is where it is not yet true.
+
+The cause is worth writing down, because it is not laziness and the fix is not a prop.
+`ticket-labels.tsx` and `ticket-fields.tsx` are the controls the composer should reuse, and
+both are bound to a ticket that **already exists**: they read through `useTicketLabels(id)`
+and `useTicketFields(id)` and write through mutations keyed on the same id. A composer has
+no id until the button is pressed. Giving them a controlled mode means threading
+`value`/`onChange` through both, making their read hooks conditional while keeping the hook
+count stable, and re-testing the ticket page that is their only current caller — a change to
+two shared components that deserves its own review rather than a paragraph at the end of
+somebody else's branch.
+
+What shipped instead keeps the honesty and loses the reach: the labels a template resolved
+are drawn as pills and each can be taken off, the field values it resolved are printed in
+words (*"Sets Severity = major once the ticket exists"*), and anything that did not resolve
+is named. Nothing lands on a ticket without having been on the screen that created it, which
+was the property worth protecting. Adding a label the template did not name, and changing a
+field value, are still the ticket page's job.
+
+**Both are written after the row exists**, by `PUT /api/tickets/{id}/labels` and
+`PUT .../fields`, because `POST /api/tickets` has never carried either. The composer does not
+await them into its close: the ticket exists and is on screen, and a dialog that refused to
+close over a missing pill would be claiming a creation failed when it did not. The cost is a
+visible gap — the pill appears a moment after the row — and the e2e spec polls for it rather
+than asserting once.
+
+**There is no `V32`.** The migration sequence jumps `V31 → V33`, and `V43` did not take the
+free number: an instance already migrated past 32 would refuse a later-arriving `V32` under
+Flyway's default. The gap is dead space and should stay dead.
