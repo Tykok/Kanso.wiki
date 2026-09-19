@@ -55,6 +55,7 @@
 - [Team statuses](https://github.com/Tykok/Kanso/wiki/Plan---Team-statuses)
 - [A team defines its own statuses](https://github.com/Tykok/Kanso/wiki/Plan---A-team-defines-its-own-statuses,-KAN-90)
 - [The form a ticket arrives in](https://github.com/Tykok/Kanso/wiki/Plan---The-form-a-ticket-arrives-in)
+- [Every ticket on the left](https://github.com/Tykok/Kanso/wiki/Plan---Every-ticket-on-the-left,-and-the-day-you-are-on)
 
 ---
 

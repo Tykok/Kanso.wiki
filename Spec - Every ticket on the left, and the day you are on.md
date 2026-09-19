@@ -181,8 +181,10 @@ chantier A is about to put an agent in front of these shapes.
 - **The timeline row and its bar**: the bar takes the late treatment; the row's name gets no
   second marker, because the bar is *on the same line* and two markers for one fact is how a
   screen teaches people to stop reading either.
-- **The filter**: `is:late`, in the vocabulary `TicketFilterVocabulary` already owns, so a
-  saved view can hold it and the board can group by it like anything else.
+- **The filter**: a `late` key in `TicketFilterVocabulary.SERVED`, spelled like
+  `unassigned` and `unestimated` beside it rather than as an `is:` prefix — that vocabulary
+  has no prefixes and inventing one for a single key would be a second grammar. A saved
+  view can then hold it and the board can group by it like anything else.
 
 Nothing is drawn for a ticket with no due date. "Not late" and "has no deadline" are
 different, and the second gets no mark at all rather than a green one.
