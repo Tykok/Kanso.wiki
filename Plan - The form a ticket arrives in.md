@@ -2509,3 +2509,54 @@ copy `CustomFieldSeatTest`'s existing MockMvc helpers rather than invent new one
 validation signature. This plan calls `values.validate(definition, value)`. If it is spelled
 otherwise, follow the repository — the rule is *the definition's own validator, never a
 second copy*.
+
+---
+
+## What execution changed
+
+Written after the branch was built, because a plan is a record and a record that quietly
+matches the code it produced is worth less than one that says where it was wrong.
+
+**`::jsonb` on every seed, and it is load-bearing.** Task 1's `INSERT` joined two string
+literals with `||`. That resolves to `text`, Postgres has no implicit cast from `text` to
+`jsonb`, and every seeded row is rejected at migration time without an explicit cast.
+
+**`SortOrder.ASC_NULLS_FIRST` was dropped.** "Kanso's templates first" is an ordering over a
+nullable column; it is one `sortedBy` in Kotlin over a list of a dozen rows, against three
+SQL dialects of `NULLS FIRST`. Task 3 does it in Kotlin.
+
+**`TemplateBody.fields` is not `Map<String, String>`.** `FieldValueCodec.validate` refuses
+`"true"` for a boolean field deliberately — its comment says a field that accepted either
+"would be a text field with a checkbox drawn on it". Stringified values would therefore have
+made every checkbox and every number in a template unresolvable, while looking exactly like a
+bug in `TemplateResolver`. The codec keeps JSON scalars in the type they arrive as.
+
+**`FieldValueCodec` is an `object`, not a bean.** Task 4 called for injecting it. It is
+called statically, and there is nothing to inject.
+
+**No bespoke seat test.** Task 6 called for `TicketTemplateSeatTest`. The repository already
+has something better: `ReadOnlySeatLeakTest` fires every unsafe mapping as a viewer and
+`UnguardedWriteTest` asks whether each write can name its actor, **both enumerating off
+`RequestMappingHandlerMapping`** rather than a list somebody typed. They cover these six
+routes the moment the controller exists, and a hand-written file would have been a worse
+version of a sweep that cannot forget a route.
+
+**The e2e specs live in `e2e/`, not `e2e/tests/`.** Task 11 named a directory that does not
+exist.
+
+**An isolated compose project is not enough — the ports collide.** `-p kanso_e2e` namespaces
+volumes and containers, not host port bindings, so the first attempt died on
+`failed to bind host port for 127.0.0.1:5432: address already in use` against the running
+roadmap instance. The triplet is required:
+
+```bash
+POSTGRES_PORT=55432 API_PORT=18080 WEB_PORT=13000 KANSO_AUTH_MODE=dev \
+  docker compose -p kanso_e2e up -d --build --wait
+KANSO_WEB_URL=http://localhost:13000 KANSO_API_URL=http://localhost:18080 \
+  pnpm exec playwright test 31-ticket-templates
+```
+
+**Task 9 shipped narrower than the spec.** The controlled mode for `ticket-labels.tsx` and
+`ticket-fields.tsx` was not built; both are bound to a ticket that already exists, and
+retrofitting them is a change to two shared components that deserves its own review. What
+shipped is argued in `Follow-ups`.
