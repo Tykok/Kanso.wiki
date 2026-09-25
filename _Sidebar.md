@@ -59,6 +59,7 @@
 - [The form a ticket arrives in](https://github.com/Tykok/Kanso/wiki/Plan---The-form-a-ticket-arrives-in)
 - [Every ticket on the left](https://github.com/Tykok/Kanso/wiki/Plan---Every-ticket-on-the-left,-and-the-day-you-are-on)
 - [One screen to start, two to import](https://github.com/Tykok/Kanso/wiki/Plan---One-screen-to-start,-and-two-to-import)
+- [A sync queue you can see](https://github.com/Tykok/Kanso/wiki/Plan---A-sync-queue-you-can-see)
 
 ---
 
